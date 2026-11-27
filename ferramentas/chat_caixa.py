@@ -8,7 +8,9 @@ O repositório é público: o registo só mostra caminhos de pastas com «chat»
 """
 import ftplib, io, os, re, ssl, sys, datetime
 
-HOST, USER, PASS = os.environ['FTP_HOST'], os.environ['FTP_USER'], os.environ['FTP_PASSWORD']
+HOST, USER, PASS = (os.environ.get(k, '') for k in ('FTP_HOST', 'FTP_USER', 'FTP_PASSWORD'))
+if not (HOST and USER and PASS):
+    sys.exit('Faltam os segredos ALANOL_FTP_HOST, ALANOL_FTP_USER e ALANOL_FTP_PASSWORD (Settings › Secrets and variables › Actions).')
 MODO = os.environ.get('MODO', 'ver')
 SALTAR = {'data', 'dados', 'uploads', 'upload', 'vendor', 'node_modules', '.git', 'backups', 'backup',
           'img', 'imagens', 'images', 'fotos', 'cache', 'logs', 'tmp', 'mail', 'pecas', 'fontes', 'fonts'}
