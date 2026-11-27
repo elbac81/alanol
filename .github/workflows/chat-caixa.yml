@@ -1,0 +1,26 @@
+name: Chat da Alanol — caixa de escrever
+
+# Mexe só no chat que está no servidor (ver ferramentas/chat_caixa.py). Corre ao mudar esses dois
+# ficheiros no ramo claude/relaxed-goodall-vdqgmh, ou à mão (Run workflow).
+on:
+  push:
+    branches: [claude/relaxed-goodall-vdqgmh]
+    paths: ['ferramentas/chat_caixa.py', '.github/workflows/chat-caixa.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-alanol
+  cancel-in-progress: false
+
+jobs:
+  caixa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chat da Alanol
+        env:
+          FTP_HOST: ${{ secrets.ALANOL_FTP_HOST }}
+          FTP_USER: ${{ secrets.ALANOL_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.ALANOL_FTP_PASSWORD }}
+          MODO: ver
+        run: python3 ferramentas/chat_caixa.py
